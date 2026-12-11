@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/AlexHladin/serverless-s3-sync/compare/serverless-s3-sync-v2-v1.0.3...serverless-s3-sync-v2-v1.1.0) (2026-12-11)
+
+
+### Features
+
+* replace starndard with oxlint ([#53](https://github.com/AlexHladin/serverless-s3-sync/issues/53)) ([7dc2505](https://github.com/AlexHladin/serverless-s3-sync/commit/7dc2505f71549dccca3df1b6a255ce20f6d1dcd1))
+
 ## [1.0.3](https://github.com/AlexHladin/serverless-s3-sync/compare/serverless-s3-sync-v2-v1.0.2...serverless-s3-sync-v2-v1.0.3) (2026-11-01)
 
 
