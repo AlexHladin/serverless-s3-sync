@@ -569,31 +569,29 @@ class ServerlessS3Sync {
               const params = {
                 ...contentTypeObject,
                 ...file.params,
-                ...{
-                  CopySource: encodeSpecialCharacters(
-                    toS3Path(
-                      file.name.replace(
-                        path.resolve(localDir) + path.sep,
-                        bucketDir
-                      )
+                CopySource: encodeSpecialCharacters(
+                  toS3Path(
+                    file.name.replace(
+                      path.resolve(localDir) + path.sep,
+                      bucketDir
                     )
-                  ),
-                  Key: encodeSpecialCharacters(
-                    toS3Path(
-                      file.name.replace(
-                        path.resolve(localDir) + path.sep,
-                        `${
-                          bucketPrefix
-                            ? bucketPrefix.replace(/^\//, '') + '/'
-                            : ''
-                        }`
-                      )
+                  )
+                ),
+                Key: encodeSpecialCharacters(
+                  toS3Path(
+                    file.name.replace(
+                      path.resolve(localDir) + path.sep,
+                      `${
+                        bucketPrefix
+                          ? bucketPrefix.replace(/^\//, '') + '/'
+                          : ''
+                      }`
                     )
-                  ),
-                  Bucket: bucketName,
-                  ACL: acl,
-                  MetadataDirective: 'REPLACE'
-                }
+                  )
+                ),
+                Bucket: bucketName,
+                ACL: acl,
+                MetadataDirective: 'REPLACE'
               }
               const uploader = this.client().copyObject(params)
               uploader.on('error', err => {
@@ -740,7 +738,7 @@ class ServerlessS3Sync {
   getLocalFiles (dir, files) {
     try {
       fs.accessSync(dir, fs.constants.R_OK)
-    } catch (e) {
+    } catch {
       this.log.error(`The directory ${dir} does not exist.`)
       return files
     }
@@ -748,7 +746,7 @@ class ServerlessS3Sync {
       const fullPath = path.join(dir, file)
       try {
         fs.accessSync(fullPath, fs.constants.R_OK)
-      } catch (e) {
+      } catch {
         this.log.error(`The file ${fullPath} does not exist.`)
         return
       }

@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "lint": "standard",
-    "lint:fix": "standard --fix"
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
   },
   "keywords": [
     "serverless",
@@ -28,6 +28,6 @@
     "serverless": "3.x || 4.x"
   },
   "devDependencies": {
-    "standard": "^17.1.2"
+    "oxlint": "^1.97.0"
   }
 }
