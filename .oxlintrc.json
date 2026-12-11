@@ -8,8 +8,11 @@
   "categories": {
     "correctness": "error"
   },
-  "rules": {},
+  "rules": {
+    "eslint/no-undef": "error"
+  },
   "env": {
-    "builtin": true
+    "builtin": true,
+    "node": true
   }
 }
