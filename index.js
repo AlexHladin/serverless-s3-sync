@@ -26,10 +26,7 @@ class ServerlessS3Sync {
 
     if (
       this.serverless.service.custom &&
-      Object.prototype.hasOwnProperty.call(
-        this.serverless.service.custom,
-        's3Sync'
-      )
+      Object.hasOwn(this.serverless.service.custom, 's3Sync')
     ) {
       validateS3Sync(this.serverless.service.custom.s3Sync)
     }
@@ -157,27 +154,19 @@ class ServerlessS3Sync {
   }
 
   getEndpoint () {
-    return this.serverless.service.custom.s3Sync.hasOwnProperty('endpoint')
-      ? this.serverless.service.custom.s3Sync.endpoint
-      : null
+    return this.serverless.service.custom.s3Sync.endpoint || null
   }
 
   getNoSync () {
     if (this.options.nos3sync) {
       return true
     }
-    const noSync = this.serverless.service.custom.s3Sync.hasOwnProperty(
-      'noSync'
-    )
-      ? this.serverless.service.custom.s3Sync.noSync
-      : false
+    const noSync = this.serverless.service.custom.s3Sync.noSync
     return String(noSync).toUpperCase() === 'TRUE'
   }
 
   getCustomHooks () {
-    return this.serverless.service.custom.s3Sync.hasOwnProperty('hooks')
-      ? this.serverless.service.custom.s3Sync.hooks
-      : []
+    return this.serverless.service.custom.s3Sync.hooks || []
   }
 
   client () {
@@ -246,7 +235,7 @@ class ServerlessS3Sync {
 
   sync (invokedAsCommand) {
     let s3Sync = this.serverless.service.custom.s3Sync
-    if (s3Sync.hasOwnProperty('buckets')) {
+    if (s3Sync.buckets) {
       s3Sync = s3Sync.buckets
     }
     if (!Array.isArray(s3Sync)) {
@@ -264,41 +253,20 @@ class ServerlessS3Sync {
 
     const servicePath = this.servicePath
     const promises = s3Sync.map(s => {
-      let bucketPrefix = ''
-      if (s.hasOwnProperty('bucketPrefix')) {
-        bucketPrefix = s.bucketPrefix
-      }
-
-      let acl = 'private'
-      if (s.hasOwnProperty('acl')) {
-        acl = s.acl
-      }
-      if (s.hasOwnProperty('enabled') && s.enabled === false) {
+      const bucketPrefix = s.bucketPrefix || ''
+      const acl = s.acl || 'private'
+      if (s.enabled === false) {
         return
       }
 
-      let followSymlinks = false
-      if (s.hasOwnProperty('followSymlinks')) {
-        followSymlinks = s.followSymlinks
-      }
-
-      let defaultContentType = null
-      if (s.hasOwnProperty('defaultContentType')) {
-        defaultContentType = s.defaultContentType
-      }
+      const followSymlinks = s.followSymlinks || false
+      const defaultContentType = s.defaultContentType || null
       if ((!s.bucketName && !s.bucketNameKey) || !s.localDir) {
         throw 'Invalid custom.s3Sync'
       }
 
-      let deleteRemoved = true
-      if (s.hasOwnProperty('deleteRemoved')) {
-        deleteRemoved = s.deleteRemoved
-      }
-
-      let preCommand = null
-      if (s.hasOwnProperty('preCommand')) {
-        preCommand = s.preCommand
-      }
+      const deleteRemoved = s.deleteRemoved ?? true
+      const preCommand = s.preCommand || null
 
       return this.getBucketName(s).then(bucketName => {
         if (this.options.bucket && bucketName !== this.options.bucket) {
@@ -407,7 +375,7 @@ class ServerlessS3Sync {
 
   clear () {
     let s3Sync = this.serverless.service.custom.s3Sync
-    if (s3Sync.hasOwnProperty('buckets')) {
+    if (s3Sync.buckets) {
       s3Sync = s3Sync.buckets
     }
     if (!Array.isArray(s3Sync)) {
@@ -422,11 +390,8 @@ class ServerlessS3Sync {
     })
 
     const promises = s3Sync.map(s => {
-      let bucketPrefix = ''
-      if (s.hasOwnProperty('bucketPrefix')) {
-        bucketPrefix = s.bucketPrefix
-      }
-      if (s.hasOwnProperty('enabled') && s.enabled === false) {
+      const bucketPrefix = s.bucketPrefix || ''
+      if (s.enabled === false) {
         return
       }
       return this.getBucketName(s).then(bucketName => {
@@ -628,7 +593,7 @@ class ServerlessS3Sync {
 
   syncBucketTags (invokedAsCommand) {
     let s3Sync = this.serverless.service.custom.s3Sync
-    if (s3Sync.hasOwnProperty('buckets')) {
+    if (s3Sync.buckets) {
       s3Sync = s3Sync.buckets
     }
     if (!Array.isArray(s3Sync)) {
@@ -653,10 +618,7 @@ class ServerlessS3Sync {
         return null
       }
 
-      let bucketPrefix = ''
-      if (s.hasOwnProperty('bucketPrefix')) {
-        bucketPrefix = s.bucketPrefix
-      }
+      const bucketPrefix = s.bucketPrefix || ''
 
       // convert the tag key/value pairs into a TagSet structure for PutObjectTagging
       const tagsToUpdate = Object.keys(s.bucketTags).map(tagKey => ({
